@@ -6,6 +6,18 @@ A community-optimized fork of [opencode.ai](https://opencode.ai) for **Soul-Brew
 
 ---
 
+## 📦 Installation
+
+```bash
+git clone https://github.com/Soul-Brews-Studio/opencode.git
+cd opencode
+bun install
+cd packages/opencode && bun run build
+ln -s $(pwd)/dist/opencode-darwin-arm64/bin/opencode ~/bin/opencode-soulbrews
+```
+
+---
+
 ## 🚀 Key Features
 
 | Feature | What it does |
@@ -14,28 +26,6 @@ A community-optimized fork of [opencode.ai](https://opencode.ai) for **Soul-Brew
 | **500ms Buffer** | Reduces eye strain (text in chunks, not flicker) |
 | **Stable Base** | Built on v1.1.25 (not bleeding-edge dev) |
 | **Community Defaults** | Oracle MCP + Antigravity Auth ready |
-
----
-
-## 📦 Installation (Soul-Brews Build)
-
-Currently distributed as a custom build for Soul-Brews members.
-
-```bash
-# Clone the fork
-git clone https://github.com/Soul-Brews-Studio/opencode.git
-cd opencode
-
-# Install dependencies (requires Bun)
-bun install
-
-# Build locally
-cd packages/opencode
-bun run build
-
-# Link binary
-ln -s $(pwd)/dist/opencode-darwin-arm64/bin/opencode ~/bin/opencode-soulbrews
-```
 
 ---
 
