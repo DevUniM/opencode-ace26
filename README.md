@@ -1,3 +1,24 @@
+# OpenCode (Soul-Brews-Studio Fork)
+
+Fork of [opencode.ai](https://opencode.ai) optimized for Soul-Brews-Studio community.
+
+## 🚀 Key Features
+
+### 1. YOLO Mode (`--yolo`)
+Skip all permission prompts. OpenCode will execute file changes and bash commands immediately.
+
+```bash
+opencode --yolo
+```
+
+### 2. 500ms Streaming Buffer
+Modified streaming buffer from 16ms to 500ms to reduce eye strain and visual fatigue.
+
+### 3. Stable Base
+Built on upstream **v1.1.25** (stable release).
+
+---
+
 <p align="center">
   <a href="https://opencode.ai">
     <picture>
