@@ -7,6 +7,7 @@ import { Storage } from "@/storage/storage"
 import { fn } from "@/util/fn"
 import { Log } from "@/util/log"
 import { Wildcard } from "@/util/wildcard"
+import { Yolo } from "@/yolo"
 import z from "zod"
 
 export namespace PermissionNext {
@@ -120,6 +121,20 @@ export namespace PermissionNext {
     async (input) => {
       const s = await state()
       const { ruleset, ...request } = input
+
+      // YOLO mode: auto-approve everything except explicit denies
+      if (Yolo.isEnabled()) {
+        for (const pattern of request.patterns ?? []) {
+          const rule = evaluate(request.permission, pattern, ruleset, s.approved)
+          // Still respect explicit deny rules even in YOLO mode
+          if (rule.action === "deny") {
+            throw new DeniedError(ruleset.filter((r) => Wildcard.match(request.permission, r.permission)))
+          }
+        }
+        log.info("yolo mode: auto-approved", { permission: request.permission, patterns: request.patterns })
+        return
+      }
+
       for (const pattern of request.patterns ?? []) {
         const rule = evaluate(request.permission, pattern, ruleset, s.approved)
         log.info("evaluated", { permission: request.permission, pattern, action: rule })

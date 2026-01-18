@@ -1016,6 +1016,12 @@ export namespace Config {
       instructions: z.array(z.string()).optional().describe("Additional instruction files or patterns to include"),
       layout: Layout.optional().describe("@deprecated Always uses stretch layout."),
       permission: Permission.optional(),
+      yolo: z
+        .boolean()
+        .optional()
+        .describe(
+          "Enable YOLO mode - skips ALL permission prompts. Use at your own risk.",
+        ),
       tools: z.record(z.string(), z.boolean()).optional(),
       enterprise: z
         .object({
