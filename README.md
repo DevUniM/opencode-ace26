@@ -8,30 +8,12 @@ A community-optimized fork of [opencode.ai](https://opencode.ai) for **Soul-Brew
 
 ## 🚀 Key Features
 
-### 1. YOLO Mode (`--yolo`)
-Skip **ALL** permission prompts. OpenCode will execute file changes, bash commands, and tool calls immediately without interrupting your flow.
-
-```bash
-# Enable for one session
-opencode --yolo
-
-# Enable permanently
-opencode yolo enable
-```
-
-### 2. 500ms Streaming Buffer
-Modified the TUI streaming buffer from `16ms` (upstream default) to `500ms`.
-- **Significantly reduces eye strain** and visual fatigue during long sessions.
-- Text appears in comfortable "chunks" rather than a flickering character stream.
-
-### 3. Stable Foundation
-Built on top of the stable **v1.1.25** release, avoiding bleeding-edge instability while maintaining compatibility.
-
-### 4. Community Defaults
-Pre-configured for optimal workflows:
-- **Oracle MCP** integration ready
-- **Antigravity Auth** support (coming soon)
-- Optimized for multi-agent delegation
+| Feature | What it does |
+|---------|--------------|
+| **YOLO Mode** | `opencode --yolo` — skip all permission prompts |
+| **500ms Buffer** | Reduces eye strain (text in chunks, not flicker) |
+| **Stable Base** | Built on v1.1.25 (not bleeding-edge dev) |
+| **Community Defaults** | Oracle MCP + Antigravity Auth ready |
 
 ---
 
