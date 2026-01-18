@@ -33,8 +33,8 @@ ln -s $(pwd)/dist/opencode-darwin-arm64/bin/opencode ~/bin/opencode-soulbrews
 
 | Date | Change |
 |------|--------|
-| 2026-01-18 | Merged upstream dev: vim scrolling, apply_patch tool, UI fixes |
-| 2026-01-18 | Initial fork from v1.1.25 with YOLO mode + 500ms buffer |
+| 2026-01-18 | **Merge dev** — `apply_patch` tool (OpenAI), vim scrolling (`Ctrl+Alt+y/e`), env var preservation, 45 bug fixes |
+| 2026-01-18 | **Initial fork** — YOLO mode, 500ms buffer, based on v1.1.25 |
 
 ---
 
