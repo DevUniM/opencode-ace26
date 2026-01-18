@@ -33,6 +33,7 @@ ln -s $(pwd)/dist/opencode-darwin-arm64/bin/opencode ~/bin/opencode-soulbrews
 
 | Date | Change |
 |------|--------|
+| 2026-01-18 | **Merge dev** — ACP session fixes (model/agent restore, event routing) |
 | 2026-01-18 | **Merge dev** — `apply_patch` tool (OpenAI), vim scrolling (`Ctrl+Alt+y/e`), env var preservation, 45 bug fixes |
 | 2026-01-18 | **Initial fork** — YOLO mode, 500ms buffer, based on v1.1.25 |
 
