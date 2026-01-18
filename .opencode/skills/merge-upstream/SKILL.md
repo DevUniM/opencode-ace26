@@ -19,29 +19,26 @@ Merge upstream `dev` branch, analyze changes, update changelog.
 ## Step 1: Fetch & Analyze
 
 ```bash
-cd /Users/nat/Code/github.com/anomalyco/opencode
-git fetch origin dev
+# Fetch upstream (ghq is simpler than git fetch)
+ghq get -u https://github.com/anomalyco/opencode
+
+# Check new commits
+REPO="/Users/nat/Code/github.com/anomalyco/opencode"
+git -C "$REPO" log --oneline HEAD..origin/dev
 ```
 
-### Count changes
-```bash
-# Commits ahead
-git log --oneline soul-brews-v1.1.25..origin/dev | wc -l
+If empty → already up to date, stop here.
 
+### Analyze changes
+```bash
 # New features
-git log --oneline soul-brews-v1.1.25..origin/dev --grep="feat"
+git -C "$REPO" log --oneline HEAD..origin/dev --grep="feat"
 
-# Bug fixes
-git log --oneline soul-brews-v1.1.25..origin/dev --grep="fix" | wc -l
-```
+# Bug fixes  
+git -C "$REPO" log --oneline HEAD..origin/dev --grep="fix"
 
-### Check for conflicts
-```bash
-# Files we modified
-OUR_FILES="sdk.tsx|yolo|config.ts|flag.ts|index.ts|next.ts"
-
-# Check overlap
-git diff --name-only soul-brews-v1.1.25..origin/dev | grep -E "$OUR_FILES"
+# Check for conflicts with our files
+git -C "$REPO" diff --name-only HEAD..origin/dev | grep -E "sdk.tsx|yolo|config.ts|flag.ts|next.ts"
 ```
 
 ---
@@ -49,13 +46,14 @@ git diff --name-only soul-brews-v1.1.25..origin/dev | grep -E "$OUR_FILES"
 ## Step 2: Merge (if not --dry)
 
 ```bash
-git merge origin/dev --no-edit
+REPO="/Users/nat/Code/github.com/anomalyco/opencode"
+git -C "$REPO" merge origin/dev --no-edit
 ```
 
 If conflicts:
 1. Our files to preserve: `yolo.ts`, `sdk.tsx` (500ms), `config.ts` (yolo option)
 2. Resolve keeping our changes
-3. `git add . && git commit`
+3. `git -C "$REPO" add . && git -C "$REPO" commit`
 
 ---
 
