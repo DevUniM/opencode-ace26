@@ -1,23 +1,64 @@
 # OpenCode (Soul-Brews-Studio Fork)
 
-Fork of [opencode.ai](https://opencode.ai) optimized for Soul-Brews-Studio community.
+A community-optimized fork of [opencode.ai](https://opencode.ai) for **Soul-Brews-Studio**, focusing on developer productivity, reduced visual fatigue, and simplified permissions.
+
+> This is a **hard fork** maintained by the Soul-Brews-Studio community. It diverges from upstream to prioritize our specific needs.
+
+---
 
 ## 🚀 Key Features
 
 ### 1. YOLO Mode (`--yolo`)
-Skip all permission prompts. OpenCode will execute file changes and bash commands immediately.
+Skip **ALL** permission prompts. OpenCode will execute file changes, bash commands, and tool calls immediately without interrupting your flow.
 
 ```bash
+# Enable for one session
 opencode --yolo
+
+# Enable permanently
+opencode yolo enable
 ```
 
 ### 2. 500ms Streaming Buffer
-Modified streaming buffer from 16ms to 500ms to reduce eye strain and visual fatigue.
+Modified the TUI streaming buffer from `16ms` (upstream default) to `500ms`.
+- **Significantly reduces eye strain** and visual fatigue during long sessions.
+- Text appears in comfortable "chunks" rather than a flickering character stream.
 
-### 3. Stable Base
-Built on upstream **v1.1.25** (stable release).
+### 3. Stable Foundation
+Built on top of the stable **v1.1.25** release, avoiding bleeding-edge instability while maintaining compatibility.
+
+### 4. Community Defaults
+Pre-configured for optimal workflows:
+- **Oracle MCP** integration ready
+- **Antigravity Auth** support (coming soon)
+- Optimized for multi-agent delegation
 
 ---
+
+## 📦 Installation (Soul-Brews Build)
+
+Currently distributed as a custom build for Soul-Brews members.
+
+```bash
+# Clone the fork
+git clone https://github.com/Soul-Brews-Studio/opencode.git
+cd opencode
+
+# Install dependencies (requires Bun)
+bun install
+
+# Build locally
+cd packages/opencode
+bun run build
+
+# Link binary
+ln -s $(pwd)/dist/opencode-darwin-arm64/bin/opencode ~/bin/opencode-soulbrews
+```
+
+---
+
+<details>
+<summary><b>📚 Original OpenCode Documentation (Click to expand)</b></summary>
 
 <p align="center">
   <a href="https://opencode.ai">
@@ -39,7 +80,7 @@ Built on upstream **v1.1.25** (stable release).
 
 ---
 
-### Installation
+### Installation (Upstream)
 
 ```bash
 # YOLO
@@ -132,3 +173,5 @@ It's very similar to Claude Code in terms of capability. Here are the key differ
 ---
 
 **Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+
+</details>
