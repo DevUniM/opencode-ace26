@@ -73,17 +73,36 @@ grep "500" packages/opencode/src/cli/cmd/tui/context/sdk.tsx
 
 ## Step 4: Update Changelog
 
+### Get merge info
+```bash
+# Get timestamp
+date "+%Y-%m-%d %H:%M"
+
+# Get commit range (before..after)
+git log --oneline -1 HEAD  # Our new merge commit
+git log --oneline HEAD..origin/dev  # What we merged (should be empty after merge)
+
+# Get upstream commit range we merged
+git log --oneline --merges -1 HEAD --format="%P"  # Parent commits
+```
+
 Edit `README.md` changelog section:
 
 ```markdown
-| YYYY-MM-DD | **Merge dev** — [features], [X bug fixes] |
+| YYYY-MM-DD HH:MM | **Merge dev** `abc123..def456` — [description] |
 ```
 
 ### Changelog Format
-- Bold the action: `**Merge dev**`, `**Initial fork**`
-- List key features (max 3)
-- Include bug fix count
+- **Date + Time**: `YYYY-MM-DD HH:MM` (Bangkok time)
+- **Commit range**: `` `oldHash..newHash` `` (short hashes, 7 chars)
+- **Bold action**: `**Merge dev**`, `**Initial fork**`
+- **Description**: Key features (max 3) or fix summary
 - Keep one line per entry
+
+### Example
+```markdown
+| 2026-01-18 14:45 | **Merge dev** `d13c0ea..ee4ea65` — ACP session fixes |
+```
 
 ---
 
