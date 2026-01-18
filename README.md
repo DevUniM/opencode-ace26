@@ -22,7 +22,7 @@ ln -s $(pwd)/dist/opencode-darwin-arm64/bin/opencode ~/bin/opencode-soulbrews
 
 | Feature | What it does |
 |---------|--------------|
-| **YOLO Mode** | `opencode --yolo` — skip all permission prompts |
+| **YOLO Mode** | `opencode-soulbrews --continue --yolo` — skip all prompts |
 | **500ms Buffer** | Reduces eye strain (text in chunks, not flicker) |
 | **Stable Base** | Built on v1.1.25 (not bleeding-edge dev) |
 | **Community Defaults** | Oracle MCP + Antigravity Auth ready |
